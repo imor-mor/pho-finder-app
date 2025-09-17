@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Star, Plus, Edit3, MapPin, Utensils, Heart } from 'lucide-react';
 import { phoPreferences } from '../data/mockData';
 
-const Profile = ({ currentUser }) => {
+const Profile = ({ currentUser, onSwitchToQuiz }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedProfile, setEditedProfile] = useState(currentUser);
 
@@ -288,127 +288,364 @@ const Profile = ({ currentUser }) => {
         </div>
       </motion.div>
 
-      {/* Pho Preferences */}
+      {/* Pho Personality */}
+      {editedProfile.phoPersonality ? (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="card"
+          style={{ padding: '25px', marginBottom: '20px', textAlign: 'center' }}
+        >
+          <div style={{ fontSize: '48px', marginBottom: '16px' }}>
+            {editedProfile.phoPersonality.emoji}
+          </div>
+          <h2 style={{ color: '#ff6b6b', marginBottom: '12px', fontSize: '24px' }}>
+            {editedProfile.phoPersonality.title}
+          </h2>
+          <p style={{ color: '#666', fontSize: '16px', lineHeight: '1.6', marginBottom: '20px' }}>
+            {editedProfile.phoPersonality.description}
+          </p>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '20px' }}>
+            {editedProfile.phoPersonality.traits.map(trait => (
+              <span
+                key={trait}
+                style={{
+                  background: '#ff6b6b',
+                  color: 'white',
+                  padding: '6px 12px',
+                  borderRadius: '16px',
+                  fontSize: '14px',
+                  fontWeight: '500'
+                }}
+              >
+                {trait}
+              </span>
+            ))}
+          </div>
+          <button
+            className="btn btn-secondary"
+            onClick={() => onSwitchToQuiz && onSwitchToQuiz()}
+            style={{ fontSize: '14px' }}
+          >
+            🍜 Retake Pho Quiz
+          </button>
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="card"
+          style={{ padding: '30px', marginBottom: '20px', textAlign: 'center' }}
+        >
+          <div style={{ fontSize: '48px', marginBottom: '16px' }}>🍜</div>
+          <h2 style={{ color: '#ff6b6b', marginBottom: '12px', fontSize: '24px' }}>
+            Discover Your Pho Personality!
+          </h2>
+          <p style={{ color: '#666', fontSize: '16px', lineHeight: '1.6', marginBottom: '20px' }}>
+            Take our fun pho quiz to discover your dating personality and find your perfect pho mate!
+          </p>
+          <button
+            className="btn btn-primary"
+            onClick={() => onSwitchToQuiz && onSwitchToQuiz()}
+          >
+            🍜 Take Pho Quiz
+          </button>
+        </motion.div>
+      )}
+
+      {/* Pho Quiz Results */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
+        transition={{ delay: 0.3 }}
         className="card"
         style={{ padding: '25px' }}
       >
         <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#333', marginBottom: '20px' }}>
           <Heart color="#ff6b6b" />
-          Pho Preferences
+          My Pho Profile
         </h2>
 
         <div style={{ display: 'grid', gap: '20px' }}>
-          {/* Broth Type */}
+          {/* Broth Preference */}
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: '#333' }}>
-              Broth Type
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              🍲 Broth Philosophy
             </label>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {phoPreferences.brothTypes.map(type => (
-                <button
-                  key={type}
-                  onClick={() => isEditing && updatePreference('brothType', type)}
-                  style={{
-                    padding: '8px 16px',
-                    border: '2px solid',
-                    borderRadius: '20px',
-                    background: editedProfile.preferences.brothType === type ? '#ff6b6b' : 'white',
-                    color: editedProfile.preferences.brothType === type ? 'white' : '#ff6b6b',
-                    borderColor: '#ff6b6b',
-                    cursor: isEditing ? 'pointer' : 'default',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {type}
-                </button>
-              ))}
+              {phoPreferences.brothTypes.map(type => {
+                const isSelected = editedProfile.quizAnswers?.broth_preference === type.value;
+                return (
+                  <button
+                    key={type.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#ff6b6b' : 'white',
+                      color: isSelected ? 'white' : '#ff6b6b',
+                      borderColor: '#ff6b6b',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{type.emoji}</span>
+                    {type.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Noodle Type */}
+          {/* Noodle Texture */}
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: '#333' }}>
-              Noodle Type
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              🍜 Noodle Preference
             </label>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {phoPreferences.noodleTypes.map(type => (
-                <button
-                  key={type}
-                  onClick={() => isEditing && updatePreference('noodleType', type)}
-                  style={{
-                    padding: '8px 16px',
-                    border: '2px solid',
-                    borderRadius: '20px',
-                    background: editedProfile.preferences.noodleType === type ? '#ff8e53' : 'white',
-                    color: editedProfile.preferences.noodleType === type ? 'white' : '#ff8e53',
-                    borderColor: '#ff8e53',
-                    cursor: isEditing ? 'pointer' : 'default',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {type}
-                </button>
-              ))}
+              {phoPreferences.noodleTextures.map(texture => {
+                const isSelected = editedProfile.quizAnswers?.noodle_texture === texture.value;
+                return (
+                  <button
+                    key={texture.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#ff8e53' : 'white',
+                      color: isSelected ? 'white' : '#ff8e53',
+                      borderColor: '#ff8e53',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{texture.emoji}</span>
+                    {texture.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Proteins */}
+          {/* Eating Style */}
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: '#333' }}>
-              Protein Preferences
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              🥄 Eating Style
             </label>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {phoPreferences.proteins.map(protein => (
-                <button
-                  key={protein}
-                  onClick={() => isEditing && updateMultiPreference('proteins', protein, !editedProfile.preferences.proteins.includes(protein))}
-                  style={{
-                    padding: '6px 12px',
-                    border: '2px solid',
-                    borderRadius: '16px',
-                    background: editedProfile.preferences.proteins.includes(protein) ? '#4CAF50' : 'white',
-                    color: editedProfile.preferences.proteins.includes(protein) ? 'white' : '#4CAF50',
-                    borderColor: '#4CAF50',
-                    cursor: isEditing ? 'pointer' : 'default',
-                    transition: 'all 0.2s ease',
-                    fontSize: '14px'
-                  }}
-                >
-                  {protein}
-                </button>
-              ))}
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {phoPreferences.eatingStyles.map(style => {
+                const isSelected = editedProfile.quizAnswers?.eating_style === style.value;
+                return (
+                  <button
+                    key={style.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#4CAF50' : 'white',
+                      color: isSelected ? 'white' : '#4CAF50',
+                      borderColor: '#4CAF50',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{style.emoji}</span>
+                    {style.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Garnishes */}
+          {/* Spice Level */}
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: '#333' }}>
-              Garnish Preferences
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              🌶️ Heat Tolerance
+            </label>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {phoPreferences.spiceLevels.map(level => {
+                const isSelected = editedProfile.quizAnswers?.spice_level === level.value;
+                return (
+                  <button
+                    key={level.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#ff4444' : 'white',
+                      color: isSelected ? 'white' : '#ff4444',
+                      borderColor: '#ff4444',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{level.emoji}</span>
+                    {level.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Ideal Date */}
+          <div>
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              💕 Ideal Pho Date
+            </label>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {phoPreferences.idealDates.map(date => {
+                const isSelected = editedProfile.quizAnswers?.ideal_date === date.value;
+                return (
+                  <button
+                    key={date.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#9C27B0' : 'white',
+                      color: isSelected ? 'white' : '#9C27B0',
+                      borderColor: '#9C27B0',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{date.emoji}</span>
+                    {date.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Time Preference */}
+          <div>
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              ⏰ Pho Time
+            </label>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {phoPreferences.timePreferences.map(time => {
+                const isSelected = editedProfile.quizAnswers?.time_preference === time.value;
+                return (
+                  <button
+                    key={time.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#2196F3' : 'white',
+                      color: isSelected ? 'white' : '#2196F3',
+                      borderColor: '#2196F3',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{time.emoji}</span>
+                    {time.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Garnish Style */}
+          <div>
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              🌿 Garnish Game
             </label>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {phoPreferences.garnishes.map(garnish => (
-                <button
-                  key={garnish}
-                  onClick={() => isEditing && updateMultiPreference('garnishes', garnish, !editedProfile.preferences.garnishes.includes(garnish))}
-                  style={{
-                    padding: '6px 12px',
-                    border: '2px solid',
-                    borderRadius: '16px',
-                    background: editedProfile.preferences.garnishes.includes(garnish) ? '#9C27B0' : 'white',
-                    color: editedProfile.preferences.garnishes.includes(garnish) ? 'white' : '#9C27B0',
-                    borderColor: '#9C27B0',
-                    cursor: isEditing ? 'pointer' : 'default',
-                    transition: 'all 0.2s ease',
-                    fontSize: '14px'
-                  }}
-                >
-                  {garnish}
-                </button>
-              ))}
+              {phoPreferences.garnishStyles.map(garnish => {
+                const isSelected = editedProfile.quizAnswers?.garnish_personality?.includes(garnish.value);
+                return (
+                  <button
+                    key={garnish.value}
+                    style={{
+                      padding: '8px 12px',
+                      border: '2px solid',
+                      borderRadius: '16px',
+                      background: isSelected ? '#FF9800' : 'white',
+                      color: isSelected ? 'white' : '#FF9800',
+                      borderColor: '#FF9800',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '13px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{garnish.emoji}</span>
+                    {garnish.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Relationship Style */}
+          <div>
+            <label style={{ display: 'block', marginBottom: '12px', fontWeight: '600', color: '#333', fontSize: '16px' }}>
+              💖 Love Philosophy
+            </label>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {phoPreferences.relationshipStyles.map(relationship => {
+                const isSelected = editedProfile.quizAnswers?.relationship_style === relationship.value;
+                return (
+                  <button
+                    key={relationship.value}
+                    style={{
+                      padding: '10px 16px',
+                      border: '2px solid',
+                      borderRadius: '20px',
+                      background: isSelected ? '#E91E63' : 'white',
+                      color: isSelected ? 'white' : '#E91E63',
+                      borderColor: '#E91E63',
+                      cursor: 'default',
+                      transition: 'all 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: '14px',
+                      fontWeight: isSelected ? '600' : '400'
+                    }}
+                  >
+                    <span>{relationship.emoji}</span>
+                    {relationship.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

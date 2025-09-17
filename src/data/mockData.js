@@ -1,8 +1,57 @@
 // Mock data for Pho Mate app
 
 export const phoPreferences = {
-  brothTypes: ['Beef', 'Chicken', 'Vegetarian'],
-  noodleTypes: ['Thin', 'Medium', 'Thick'],
+  brothTypes: [
+    { value: 'rich_beef', label: 'Rich & Beefy', emoji: '🥩' },
+    { value: 'light_chicken', label: 'Light & Chicken', emoji: '🐔' },
+    { value: 'veggie_power', label: 'Veggie Power', emoji: '🥬' },
+    { value: 'seafood_special', label: 'Seafood Special', emoji: '🦐' }
+  ],
+  noodleTextures: [
+    { value: 'al_dente', label: 'Al Dente & Firm', emoji: '💪' },
+    { value: 'soft_tender', label: 'Soft & Tender', emoji: '☁️' },
+    { value: 'perfectly_chewy', label: 'Perfectly Chewy', emoji: '✨' },
+    { value: 'anything_goes', label: 'I Adapt', emoji: '🌊' }
+  ],
+  eatingStyles: [
+    { value: 'loud_proud', label: 'Loud & Proud Slurper', emoji: '🔊' },
+    { value: 'quiet_elegant', label: 'Quiet & Elegant', emoji: '🤫' },
+    { value: 'chopstick_master', label: 'Chopstick Virtuoso', emoji: '🥢' },
+    { value: 'spoon_and_fork', label: 'Spoon & Fork', emoji: '🥄' }
+  ],
+  spiceLevels: [
+    { value: 'mild_mannered', label: 'Mild & Sweet', emoji: '😊' },
+    { value: 'medium_heat', label: 'Medium Heat', emoji: '🌶️' },
+    { value: 'fire_dragon', label: 'Fire Dragon', emoji: '🔥' },
+    { value: 'volcano_level', label: 'Volcano Level', emoji: '🌋' }
+  ],
+  idealDates: [
+    { value: 'hole_in_wall', label: 'Hole-in-the-Wall Adventure', emoji: '🏠' },
+    { value: 'fancy_modern', label: 'Modern Pho Bistro', emoji: '🍽️' },
+    { value: 'street_food', label: 'Street Food Market', emoji: '🏙️' },
+    { value: 'cooking_together', label: 'Cooking Pho Together', emoji: '👫' }
+  ],
+  timePreferences: [
+    { value: 'early_bird', label: 'Breakfast Pho', emoji: '🌅' },
+    { value: 'lunch_rush', label: 'Lunch Break', emoji: '☀️' },
+    { value: 'dinner_date', label: 'Dinner Time', emoji: '🌆' },
+    { value: 'midnight_snack', label: 'Late Night Cravings', emoji: '🌙' }
+  ],
+  garnishStyles: [
+    { value: 'herb_heaven', label: 'Herb Heaven', emoji: '🌿' },
+    { value: 'lime_lover', label: 'Lime Lover', emoji: '🍋' },
+    { value: 'sprout_enthusiast', label: 'Sprout Enthusiast', emoji: '🌱' },
+    { value: 'pepper_perfectionist', label: 'Pepper Pro', emoji: '🌶️' },
+    { value: 'sauce_scientist', label: 'Sauce Scientist', emoji: '🧪' },
+    { value: 'minimalist', label: 'Purist', emoji: '✨' }
+  ],
+  relationshipStyles: [
+    { value: 'slow_simmer', label: 'Slow Simmer', emoji: '🕰️' },
+    { value: 'instant_connection', label: 'Instant Connection', emoji: '⚡' },
+    { value: 'recipe_experimenter', label: 'Always Experimenting', emoji: '🧑‍🍳' },
+    { value: 'traditional_classic', label: 'Traditional & Classic', emoji: '👑' }
+  ],
+  // Legacy simple arrays for backward compatibility
   proteins: ['Rare Beef', 'Brisket', 'Meatballs', 'Chicken', 'Tofu', 'Shrimp'],
   garnishes: ['Cilantro', 'Basil', 'Bean Sprouts', 'Lime', 'Jalapeños']
 };
@@ -67,6 +116,23 @@ export const mockUsers = [
         description: "Classic spot with authentic flavors. The noodles are perfectly cooked and the portion size is generous."
       }
     ],
+    quizAnswers: {
+      broth_preference: 'rich_beef',
+      noodle_texture: 'perfectly_chewy',
+      eating_style: 'quiet_elegant',
+      spice_level: 'medium_heat',
+      ideal_date: 'fancy_modern',
+      time_preference: 'dinner_date',
+      garnish_personality: ['herb_heaven', 'lime_lover', 'sauce_scientist'],
+      relationship_style: 'slow_simmer'
+    },
+    phoPersonality: {
+      type: 'pho_purist',
+      title: 'The Pho Purist',
+      emoji: '👑',
+      traits: ['Authentic', 'Loyal', 'Refined', 'Consistent'],
+      description: "You're a traditionalist who appreciates authenticity in both pho and relationships. You believe in the classics and aren't easily swayed by trends."
+    },
     preferences: {
       brothType: "Beef",
       noodleType: "Medium",

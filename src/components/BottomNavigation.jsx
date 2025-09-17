@@ -1,9 +1,10 @@
 import React from 'react';
-import { Heart, MessageCircle, User, BookOpen, MapPin } from 'lucide-react';
+import { Heart, MessageCircle, User, BookOpen, MapPin, HelpCircle } from 'lucide-react';
 
 const BottomNavigation = ({ activeTab, setActiveTab }) => {
   const navItems = [
     { id: 'discovery', icon: Heart, label: 'Discover' },
+    { id: 'quiz', icon: HelpCircle, label: 'Pho Quiz' },
     { id: 'matches', icon: MessageCircle, label: 'Matches' },
     { id: 'profile', icon: User, label: 'Profile' },
     { id: 'phopedia', icon: BookOpen, label: 'Pho-pedia' },
@@ -20,9 +21,10 @@ const BottomNavigation = ({ activeTab, setActiveTab }) => {
       borderTop: '1px solid #e0e0e0',
       display: 'flex',
       justifyContent: 'space-around',
-      padding: '10px 0',
+      padding: '8px 0',
       zIndex: 100,
-      boxShadow: '0 -4px 20px rgba(0,0,0,0.1)'
+      boxShadow: '0 -4px 20px rgba(0,0,0,0.1)',
+      overflowX: 'auto'
     }}>
       {navItems.map(({ id, icon: Icon, label }) => (
         <button
