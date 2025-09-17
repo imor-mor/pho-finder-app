@@ -99,7 +99,7 @@ export const mockUsers = [
     location: "San Francisco, CA",
     distance: "2 miles away",
     bio: "Pho enthusiast who believes the perfect bowl is an art form. Always on the hunt for the most authentic pho spots!",
-    mainPhoto: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+    mainPhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
     phoJourney: [
       {
         id: 1,
@@ -236,6 +236,258 @@ export const mockUsers = [
       garnishes: ["Cilantro", "Basil", "Bean Sprouts", "Lime"]
     },
     phoCompatibility: 75
+  },
+  {
+    id: 5,
+    name: "Emily",
+    age: 24,
+    location: "San Francisco, CA",
+    distance: "1 mile away",
+    bio: "Adventurous food photographer who's documented pho from Hanoi to San Francisco. Let's create some delicious memories together!",
+    mainPhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'seafood_special',
+      noodle_texture: 'al_dente',
+      eating_style: 'chopstick_master',
+      spice_level: 'fire_dragon',
+      ideal_date: 'street_food',
+      time_preference: 'lunch_rush',
+      garnish_personality: ['herb_heaven', 'pepper_perfectionist', 'sauce_scientist'],
+      relationship_style: 'recipe_experimenter'
+    },
+    phoPersonality: {
+      type: 'adventurous_explorer',
+      title: 'The Pho Explorer',
+      emoji: '🗺️',
+      traits: ['Adventurous', 'Open-minded', 'Curious', 'Spontaneous'],
+      description: "You love trying new flavors and aren't afraid to venture outside your comfort zone. In love and pho, variety is your spice of life!"
+    },
+    phoJourney: [
+      {
+        id: 9,
+        restaurant: "Pho Thu Do",
+        image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop",
+        rating: 5,
+        description: "Authentic Northern Vietnamese style with incredible depth. The rare beef was absolutely perfect!"
+      }
+    ],
+    preferences: {
+      brothType: "Seafood",
+      noodleType: "Thin",
+      proteins: ["Shrimp", "Rare Beef"],
+      garnishes: ["Cilantro", "Basil", "Jalapeños"]
+    },
+    phoCompatibility: 88
+  },
+  {
+    id: 6,
+    name: "Marcus",
+    age: 29,
+    location: "Oakland, CA",
+    distance: "4 miles away",
+    bio: "Spice lover and hot sauce collector! I can handle any level of heat and I'm looking for someone who can keep up with my fiery personality.",
+    mainPhoto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'rich_beef',
+      noodle_texture: 'perfectly_chewy',
+      eating_style: 'loud_proud',
+      spice_level: 'volcano_level',
+      ideal_date: 'hole_in_wall',
+      time_preference: 'midnight_snack',
+      garnish_personality: ['pepper_perfectionist', 'sauce_scientist'],
+      relationship_style: 'instant_connection'
+    },
+    phoPersonality: {
+      type: 'spice_seeker',
+      title: 'The Spice Enthusiast',
+      emoji: '🔥',
+      traits: ['Passionate', 'Bold', 'Energetic', 'Confident'],
+      description: "You like your pho hot and your relationships passionate! You're not afraid of intensity and you know how to bring the heat to any situation."
+    },
+    phoJourney: [
+      {
+        id: 10,
+        restaurant: "Pho Volcano",
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
+        rating: 5,
+        description: "Finally found a place that makes it hot enough! Their ghost pepper broth is no joke - pure perfection!"
+      }
+    ],
+    preferences: {
+      brothType: "Beef",
+      noodleType: "Thick",
+      proteins: ["Brisket", "Meatballs"],
+      garnishes: ["Jalapeños", "Lime"]
+    },
+    phoCompatibility: 92
+  },
+  {
+    id: 7,
+    name: "Luna",
+    age: 27,
+    location: "Berkeley, CA",
+    distance: "6 miles away",
+    bio: "Yoga instructor and mindful eater. I believe in slow, intentional living and savoring every moment - especially over a warm bowl of pho.",
+    mainPhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'veggie_power',
+      noodle_texture: 'soft_tender',
+      eating_style: 'quiet_elegant',
+      spice_level: 'mild_mannered',
+      ideal_date: 'cooking_together',
+      time_preference: 'dinner_date',
+      garnish_personality: ['herb_heaven', 'minimalist'],
+      relationship_style: 'slow_simmer'
+    },
+    phoPersonality: {
+      type: 'comfort_seeker',
+      title: 'The Comfort Pho-natic',
+      emoji: '🏠',
+      traits: ['Nurturing', 'Reliable', 'Warm', 'Genuine'],
+      description: "You find joy in simple pleasures and cozy moments. Your ideal relationship is like a warm bowl of pho - comforting, reliable, and always satisfying."
+    },
+    phoJourney: [
+      {
+        id: 11,
+        restaurant: "Green Pho",
+        image: "https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop",
+        rating: 5,
+        description: "The most nourishing vegetarian pho I've ever had. Made with love and so many healing ingredients!"
+      }
+    ],
+    preferences: {
+      brothType: "Vegetarian",
+      noodleType: "Medium",
+      proteins: ["Tofu"],
+      garnishes: ["Cilantro", "Basil", "Bean Sprouts"]
+    },
+    phoCompatibility: 90
+  },
+  {
+    id: 8,
+    name: "Jordan",
+    age: 31,
+    location: "San Jose, CA",
+    distance: "8 miles away",
+    bio: "Tech worker who codes by day and explores pho spots by night. Always up for trying new places and sharing good conversation over great food.",
+    mainPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'light_chicken',
+      noodle_texture: 'anything_goes',
+      eating_style: 'spoon_and_fork',
+      spice_level: 'medium_heat',
+      ideal_date: 'fancy_modern',
+      time_preference: 'lunch_rush',
+      garnish_personality: ['lime_lover', 'sprout_enthusiast'],
+      relationship_style: 'traditional_classic'
+    },
+    phoPersonality: {
+      type: 'social_slurper',
+      title: 'The Social Slurper',
+      emoji: '👥',
+      traits: ['Social', 'Friendly', 'Inclusive', 'Fun-loving'],
+      description: "Pho is better with friends, and so is life! You're the type who turns every meal into a social event and values connection above all."
+    },
+    phoJourney: [
+      {
+        id: 12,
+        restaurant: "Pho Modern",
+        image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop",
+        rating: 4,
+        description: "Great atmosphere for dates! The chicken pho was light but flavorful, perfect for sharing stories over dinner."
+      }
+    ],
+    preferences: {
+      brothType: "Chicken",
+      noodleType: "Medium",
+      proteins: ["Chicken"],
+      garnishes: ["Bean Sprouts", "Lime"]
+    },
+    phoCompatibility: 85
+  },
+  {
+    id: 9,
+    name: "Zoe",
+    age: 25,
+    location: "Palo Alto, CA",
+    distance: "12 miles away",
+    bio: "Art student with a passion for authentic experiences. I paint food scenes and dream of traveling Vietnam to taste pho at its source!",
+    mainPhoto: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'rich_beef',
+      noodle_texture: 'al_dente',
+      eating_style: 'chopstick_master',
+      spice_level: 'medium_heat',
+      ideal_date: 'hole_in_wall',
+      time_preference: 'early_bird',
+      garnish_personality: ['herb_heaven', 'lime_lover', 'minimalist'],
+      relationship_style: 'recipe_experimenter'
+    },
+    phoPersonality: {
+      type: 'pho_purist',
+      title: 'The Pho Purist',
+      emoji: '👑',
+      traits: ['Authentic', 'Loyal', 'Refined', 'Consistent'],
+      description: "You're a traditionalist who appreciates authenticity in both pho and relationships. You believe in the classics and aren't easily swayed by trends."
+    },
+    phoJourney: [
+      {
+        id: 13,
+        restaurant: "Pho Authentic",
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
+        rating: 5,
+        description: "As close to Saigon as you can get in California! The broth took me straight back to my travels in Vietnam."
+      }
+    ],
+    preferences: {
+      brothType: "Beef",
+      noodleType: "Thin",
+      proteins: ["Rare Beef"],
+      garnishes: ["Cilantro", "Basil", "Lime"]
+    },
+    phoCompatibility: 94
+  },
+  {
+    id: 10,
+    name: "Ryan",
+    age: 33,
+    location: "Mountain View, CA",
+    distance: "10 miles away",
+    bio: "Weekend warrior who refuels with pho after long hikes. Looking for an adventure buddy who shares my love for outdoor activities and comfort food!",
+    mainPhoto: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop&crop=face",
+    quizAnswers: {
+      broth_preference: 'light_chicken',
+      noodle_texture: 'perfectly_chewy',
+      eating_style: 'loud_proud',
+      spice_level: 'fire_dragon',
+      ideal_date: 'street_food',
+      time_preference: 'dinner_date',
+      garnish_personality: ['sprout_enthusiast', 'pepper_perfectionist'],
+      relationship_style: 'instant_connection'
+    },
+    phoPersonality: {
+      type: 'adventurous_explorer',
+      title: 'The Pho Explorer',
+      emoji: '🗺️',
+      traits: ['Adventurous', 'Open-minded', 'Curious', 'Spontaneous'],
+      description: "You love trying new flavors and aren't afraid to venture outside your comfort zone. In love and pho, variety is your spice of life!"
+    },
+    phoJourney: [
+      {
+        id: 14,
+        restaurant: "Trail's End Pho",
+        image: "https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop",
+        rating: 4,
+        description: "Perfect post-hike meal! Large portions and the spicy chicken pho really hit the spot after 10 miles on the trail."
+      }
+    ],
+    preferences: {
+      brothType: "Chicken",
+      noodleType: "Thick",
+      proteins: ["Chicken", "Tofu"],
+      garnishes: ["Bean Sprouts", "Jalapeños"]
+    },
+    phoCompatibility: 87
   }
 ];
 

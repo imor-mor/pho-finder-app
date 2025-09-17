@@ -3,9 +3,8 @@ import { Heart, MessageCircle, User, BookOpen, MapPin, HelpCircle } from 'lucide
 
 const BottomNavigation = ({ activeTab, setActiveTab }) => {
   const navItems = [
-    { id: 'discovery', icon: Heart, label: 'Discover' },
-    { id: 'quiz', icon: HelpCircle, label: 'Pho Quiz' },
-    { id: 'matches', icon: MessageCircle, label: 'Matches' },
+    { id: 'matches', icon: Heart, label: 'Matches' },
+    { id: 'discovery', icon: MessageCircle, label: 'Discover' },
     { id: 'profile', icon: User, label: 'Profile' },
     { id: 'phopedia', icon: BookOpen, label: 'Pho-pedia' },
     { id: 'spots', icon: MapPin, label: 'Top Spots' }
