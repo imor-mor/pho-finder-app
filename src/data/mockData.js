@@ -63,7 +63,11 @@ export const phoSpots = [
     location: "Little Saigon, San Jose",
     rating: 4.8,
     specialties: ["Traditional Beef Pho", "Bone Marrow Pho"],
-    image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop"
+    image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop",
+    cuisine: "Vietnamese",
+    priceRange: "$$ • Moderate",
+    address: "1234 Story Rd, San Jose, CA 95122",
+    phone: "(408) 555-0123"
   },
   {
     id: 2,
@@ -71,7 +75,11 @@ export const phoSpots = [
     location: "Westminster, CA",
     rating: 4.9,
     specialties: ["Rare Beef Pho", "Chicken Pho"],
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop"
+    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
+    cuisine: "Vietnamese",
+    priceRange: "$ • Budget-friendly",
+    address: "9941 Hazard Ave, Westminster, CA 92683",
+    phone: "(714) 555-0179"
   },
   {
     id: 3,
@@ -79,7 +87,11 @@ export const phoSpots = [
     location: "San Francisco, CA",
     rating: 4.6,
     specialties: ["Vegetarian Pho", "Seafood Pho"],
-    image: "https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop"
+    image: "https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop",
+    cuisine: "Vietnamese",
+    priceRange: "$$ • Moderate",
+    address: "431 Jones St, San Francisco, CA 94102",
+    phone: "(415) 555-0456"
   },
   {
     id: 4,
@@ -87,9 +99,41 @@ export const phoSpots = [
     location: "Oakland, CA",
     rating: 4.7,
     specialties: ["Brisket Pho", "Meatball Pho"],
-    image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop"
+    image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop",
+    cuisine: "Vietnamese",
+    priceRange: "$$ • Moderate",
+    address: "11161 E 14th St, Oakland, CA 94603",
+    phone: "(510) 555-0789"
   }
 ];
+
+// Mock date data for demo purposes
+export const generateMockDateData = (match) => {
+  const restaurants = phoSpots;
+  const randomRestaurant = restaurants[Math.floor(Math.random() * restaurants.length)];
+  
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  
+  return {
+    match: match,
+    restaurant: randomRestaurant,
+    dateTime: yesterday.toLocaleDateString('en-US', { 
+      weekday: 'long', 
+      month: 'short', 
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
+    }),
+    detectedAt: new Date().toISOString(),
+    duration: "2h 15min",
+    geolocation: {
+      lat: 37.7749,
+      lng: -122.4194,
+      accuracy: 10
+    }
+  };
+};
 
 export const mockUsers = [
   {

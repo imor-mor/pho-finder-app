@@ -10,7 +10,8 @@ import TopSpots from './pages/TopSpots';
 import PhoQuiz from './pages/PhoQuiz';
 import Welcome from './pages/Welcome';
 import DailyMatches from './pages/DailyMatches';
-import { mockUsers } from './data/mockData';
+import PostDateRating from './pages/PostDateRating';
+import { mockUsers, generateMockDateData } from './data/mockData';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(mockUsers[0]); // Maya as current user
@@ -18,12 +19,26 @@ function App() {
   const [isFirstTime, setIsFirstTime] = useState(false);
   const [hasCompletedQuiz, setHasCompletedQuiz] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [pendingDateRating, setPendingDateRating] = useState(null);
+  const [showDateRating, setShowDateRating] = useState(false);
 
   // Check user status on app load
   useEffect(() => {
     const checkUserStatus = () => {
       const hasVisitedBefore = localStorage.getItem('hasVisitedBefore');
       const userQuizData = localStorage.getItem('userQuizData');
+      const pendingRating = localStorage.getItem('pendingDateRating');
+      
+      // Check for pending date rating first
+      if (pendingRating === 'true') {
+        const savedDateData = localStorage.getItem('pendingDateData');
+        if (savedDateData) {
+          setPendingDateRating(JSON.parse(savedDateData));
+          setShowDateRating(true);
+          setIsLoading(false);
+          return;
+        }
+      }
       
       if (!hasVisitedBefore) {
         // First time visitor
@@ -94,6 +109,44 @@ function App() {
     setActiveTab('quiz');
   };
 
+  const handleDateRatingComplete = (ratingData) => {
+    console.log('Date rating completed:', ratingData);
+    
+    // Clear pending rating
+    localStorage.removeItem('pendingDateRating');
+    localStorage.removeItem('pendingDateData');
+    
+    // Hide rating screen and continue to app
+    setShowDateRating(false);
+    setPendingDateRating(null);
+    
+    // Show a success message or update UI as needed
+    // For now, just continue to the main app
+  };
+
+  const handleDateRatingSkip = () => {
+    localStorage.setItem('pendingDateRating', 'false');
+    setShowDateRating(false);
+    setPendingDateRating(null);
+  };
+
+  // Demo function to simulate a date happening
+  const simulateDate = () => {
+    // Get a random user from the available matches
+    const availableMatches = mockUsers.filter(user => user.id !== currentUser.id);
+    const randomMatch = availableMatches[Math.floor(Math.random() * availableMatches.length)];
+    
+    // Generate mock date data
+    const dateData = generateMockDateData(randomMatch);
+    
+    // Save to localStorage to simulate app detecting the date
+    localStorage.setItem('pendingDateRating', 'true');
+    localStorage.setItem('pendingDateData', JSON.stringify(dateData));
+    
+    // For demo, immediately show the rating (in real app, this would happen on next app launch)
+    alert('🍜 Date detected! We noticed you visited ' + dateData.restaurant.name + ' with ' + dateData.match.name + '! Refresh the page to rate your experience.');
+  };
+
   // Loading state
   if (isLoading) {
     return (
@@ -109,6 +162,17 @@ function App() {
         <h2 style={{ color: 'white', marginBottom: '10px' }}>Loading Pho Mate...</h2>
         <p style={{ color: 'rgba(255,255,255,0.8)' }}>Getting everything ready for you!</p>
       </div>
+    );
+  }
+
+  // Date rating flow
+  if (showDateRating && pendingDateRating) {
+    return (
+      <PostDateRating
+        dateData={pendingDateRating}
+        onRatingComplete={handleDateRatingComplete}
+        onSkip={handleDateRatingSkip}
+      />
     );
   }
 
@@ -141,6 +205,27 @@ function App() {
     <Router>
       <div className="App">
         <Header currentUser={currentUser} />
+        
+        {/* Demo Button for Testing Date Rating */}
+        <div style={{ 
+          position: 'fixed', 
+          top: '80px', 
+          right: '20px', 
+          zIndex: 1000,
+          background: 'rgba(255, 107, 107, 0.9)',
+          backdropFilter: 'blur(10px)',
+          padding: '8px 12px',
+          borderRadius: '20px',
+          fontSize: '12px',
+          color: 'white',
+          fontWeight: '600',
+          cursor: 'pointer',
+          boxShadow: '0 4px 20px rgba(255, 107, 107, 0.3)'
+        }}
+        onClick={simulateDate}
+        >
+          🍜 Simulate Date
+        </div>
         
         <main style={{ paddingBottom: '80px' }}>
           <Routes>
